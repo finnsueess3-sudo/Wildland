@@ -1,0 +1,19 @@
+WILDLANDS render freeze repair
+
+Root cause from the supplied browser log:
+TypeError: c.clearRect is not a function
+at FrostboundPixels.draw -> drawActors -> render.
+A single Frostbound enemy draw error aborted the large actor render pass before
+remote/local player drawing. The minimap was rendered in a later, separate pass.
+
+Repairs:
+- Each Frostbound enemy render is isolated and logs its own error without aborting other actors.
+- A simple fallback silhouette is drawn if an individual enemy sprite fails.
+- Frostbound sprite contexts are validated/recreated before rasterization.
+- Frostbound renderer rejects invalid contexts safely instead of throwing.
+- Local player, remote players, and Frostheim residents are rendered in separate guarded stages.
+- The Frostbound renderer URL has a new version key to bypass the prior cached offline1 asset.
+
+Firebase multiplayer files/configuration are retained from the multiplayer-restored base.
+Browser end-to-end testing was blocked in the build environment; syntax, JSON, resource references,
+render isolation assertions, and invalid-canvas guard tests were run.

@@ -1,0 +1,6 @@
+WILDLANDS Firebase Multiplayer Restoration
+Base: WILDLANDS_OFFLINE_ACTOR_RENDER_FIXED
+Firebase: fpsgpt-e25d9
+Shared lobby: wildlandsShared/v1/mainLobby
+Auth persistence: browserSessionPersistence -> inMemoryPersistence (no IndexedDB auth persistence)
+Actor renderer clearRect/context fix retained.

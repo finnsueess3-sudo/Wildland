@@ -1,0 +1,29 @@
+WILDLANDS – OFFLINE-EINZELSPIELER (WINDOWS)
+
+Diese Version ist vollständig lokal. Sie benötigt keine Anmeldung, keinen API-Key und keine Internetverbindung für Spielstand oder Spielsimulation. Multiplayer ist in dieser Version deaktiviert.
+
+STARTEN:
+1. ZIP vollständig entpacken.
+2. Den Ordner WILDLANDS öffnen.
+3. In diesem Ordner PowerShell öffnen.
+4. Folgenden Befehl eingeben:
+
+   py -m http.server 8000
+
+5. Im Browser öffnen:
+
+   http://localhost:8000/world.html
+
+FEHLERSUCHE:
+- Bei einer alten Browser-Version STRG+F5 drücken.
+- Für das Diagnosefeld öffnen:
+  http://localhost:8000/world.html?debug=1
+- Das Diagnosefeld zeigt RAF-, UPDATE- und RENDER-Zähler, Position, Szene, Eingaben und Laufzeitfehler.
+
+SPIELSTEUERUNG:
+- WASD: Bewegen
+- SHIFT: Sprinten
+- E: Interagieren / Akademie betreten
+- ESC: Innenraum verlassen / Fenster schliessen
+
+BEENDEN: Im PowerShell-Fenster STRG+C drücken.

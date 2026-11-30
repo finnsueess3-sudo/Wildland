@@ -1,0 +1,15 @@
+WILDLANDS SCREEN RENDER R4
+
+This package retains Firebase multiplayer and the actor-render isolation repair.
+The player, remote players and Frostheim residents are rendered in separate guarded passes.
+The Frostbound pixel renderer safely validates CanvasRenderingContext2D and rejects invalid inputs.
+
+After starting the server, verify the active build in DevTools Console:
+ document.querySelector('meta[name="WILDLANDS_BUILD_ID"]')?.content
+Expected: 20261130-screen-render-r4
+
+Verify Frostbound URL:
+ [...document.scripts].map(s=>s.src).find(s=>s.includes('frostbound-pixel-characters'))
+Expected query: v=20261130-screen-render-r4
+
+If you see offline1 or an older identifier, you are serving an old folder/build.

@@ -1,0 +1,73 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "wildlandsShared": {
+      "v1": {
+        "mainLobby": {
+          "players": {
+            ".read": "auth != null",
+            "$playerUid": {
+              ".write": "auth != null && (auth.uid == $playerUid || root.child('wildlandsShared/v1/mainLobby/world/authority/uid').val() == auth.uid)"
+            }
+          },
+          "profiles": {
+            "$playerUid": {
+              ".read": "auth != null && auth.uid == $playerUid",
+              ".write": "auth != null && auth.uid == $playerUid"
+            }
+          },
+          "diagnostics": {
+            "$playerUid": {
+              ".read": "auth != null && auth.uid == $playerUid",
+              ".write": "auth != null && auth.uid == $playerUid"
+            }
+          },
+          "inbox": {
+            "$playerUid": {
+              ".read": "auth != null && (auth.uid == $playerUid || root.child('wildlandsShared/v1/mainLobby/world/authority/uid').val() == auth.uid)",
+              "$kind": {
+                "$messageId": {
+                  ".write": "auth != null && ($kind == 'damage' || $kind == 'rewards') && ((auth.uid == $playerUid && !newData.exists()) || (root.child('wildlandsShared/v1/mainLobby/world/authority/uid').val() == auth.uid && !data.exists() && newData.exists()))"
+                }
+              }
+            }
+          },
+          "chat": {
+            ".read": "auth != null",
+            "$messageId": {
+              ".write": "auth != null && !data.exists() && newData.exists() && newData.child('uid').val() == auth.uid"
+            }
+          },
+          "requests": {
+            ".read": "auth != null",
+            "$kind": {
+              "$requestId": {
+                ".write": "auth != null && ($kind == 'worldActions' || $kind == 'hits' || $kind == 'playerHits') && ((!data.exists() && newData.exists() && newData.child('by').val() == auth.uid) || (data.exists() && !newData.exists() && root.child('wildlandsShared/v1/mainLobby/world/authority/uid').val() == auth.uid))"
+              }
+            }
+          },
+          "world": {
+            ".read": "auth != null",
+            "authority": {
+              ".read": "auth != null",
+              ".write": "auth != null && newData.child('uid').val() == auth.uid && newData.child('leaseUntil').isNumber() && newData.child('leaseUntil').val() <= now + 15000 && (!data.exists() || data.child('uid').val() == auth.uid || (data.child('leaseUntil').isNumber() && data.child('leaseUntil').val() < now))"
+            },
+            "actors": {
+              ".read": "auth != null",
+              ".write": "auth != null && root.child('wildlandsShared/v1/mainLobby/world/authority/uid').val() == auth.uid"
+            },
+            "meta": {
+              ".read": "auth != null",
+              ".write": "auth != null && root.child('wildlandsShared/v1/mainLobby/world/authority/uid').val() == auth.uid"
+            },
+            "groundItems": {
+              ".read": "auth != null",
+              ".write": "auth != null && root.child('wildlandsShared/v1/mainLobby/world/authority/uid').val() == auth.uid"
+            }
+          }
+        }
+      }
+    }
+  }
+}
